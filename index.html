@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c32">
+  <title>CloudOps | Panel multi-tenant Azure</title>
+<link rel="stylesheet" href="./src/styles.css">
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">☁ CLOUD<span>OPS</span></div>
+    <div class="nav-label">Principal</div>
+    <nav class="nav">
+      <a class="active" href="#">▦ &nbsp; Resumen</a>
+      <a href="#servidores">▣ &nbsp; Servidores y VM</a>
+      <a href="#clientes">◈ &nbsp; Clientes</a>
+      <a href="#recursos">▤ &nbsp; Estado</a>
+    </nav>
+    <div class="nav-label">Administración</div>
+    <nav class="nav"><a href="#filtros">◉ &nbsp; Tenants y clientes</a><a href="#servidores">⚙ &nbsp; Inventario Azure</a></nav>
+    <div class="nav-label">Sistema</div>
+    <nav class="nav"><a href="#nota">ⓘ &nbsp; Acerca del panel</a></nav>
+  </aside>
+  <main class="main">
+    
+    
+    
+
+
+
+    
+    <header class="top">
+      <div><div class="eyebrow">INFRAESTRUCTURA / ADMINISTRACIÓN MULTI-TENANT</div><h1>Panel de infraestructura</h1></div>
+      <div class="auth-actions">
+        <div class="user"><div class="avatar" id="avatar">?</div><span id="userName">No has iniciado sesión</span></div>
+        <button class="btn" id="loginBtn">Iniciar sesión</button>
+        <button class="btn secondary" id="logoutBtn" hidden>Cerrar sesión</button>
+        <button class="btn secondary" id="refreshBtn" disabled>Actualizar</button>
+      </div>
+    </header>
+    <div class="notice info" id="notice">Inicia sesión con tu cuenta de la organización para consultar las suscripciones Azure delegadas a través de Azure Lighthouse.</div>
+    <section class="filters" id="filtros">
+      <div class="field"><label for="tenant">Tenant del cliente</label><select id="tenant" disabled><option value="all">Todos los tenants</option></select></div>
+      <div class="field"><label for="client">Cliente</label><select id="client" disabled><option value="all">Todos los clientes</option></select></div>
+      <div class="field"><label for="search">Buscar VM</label><input id="search" class="search" placeholder="Nombre, SO o grupo de recursos..." disabled></div>
+    </section>
+    <section class="cards">
+      <div class="card"><div class="card-head"><span>Máquinas virtuales</span><span class="metric-icon">▣</span></div><div class="metric" id="servers">—</div><div class="sub">En los clientes filtrados</div></div>
+      <div class="card"><div class="card-head"><span>En ejecución</span><span class="metric-icon">◉</span></div><div class="metric" id="running">—</div><div class="sub">Estado reportado por Azure</div></div>
+      <div class="card"><div class="card-head"><span>Detenidas / desasignadas</span><span class="metric-icon">Ⅱ</span></div><div class="metric" id="stopped">—</div><div class="sub">Estado reportado por Azure</div></div>
+      <div class="card"><div class="card-head"><span>Suscripciones</span><span class="metric-icon">◇</span></div><div class="metric" id="subscriptions">—</div><div class="sub">Suscripciones configuradas</div></div>
+    </section>
+    <section class="content-grid" id="recursos">
+      <div class="panel">
+        <div class="panel-title"><h2>Estado de las máquinas virtuales</h2><span class="pill" id="dataState">Sin conexión</span></div>
+        <div class="barrow"><div class="barlabel"><span>En ejecución</span><strong id="runningText">—</strong></div><div class="track"><div class="fill" id="runningBar" style="width:0"></div></div></div>
+        <div class="barrow"><div class="barlabel"><span>Detenidas / desasignadas</span><strong id="stoppedText">—</strong></div><div class="track"><div class="fill" id="stoppedBar" style="width:0"></div></div></div>
+        <div class="barrow"><div class="barlabel"><span>Otros / desconocidos</span><strong id="otherText">—</strong></div><div class="track"><div class="fill" id="otherBar" style="width:0"></div></div></div>
+        <p class="tiny">Los estados proceden de Azure Resource Manager. Este panel no inventa métricas de CPU, RAM ni disco.</p>
+      </div>
+      <div class="panel" id="clientes">
+        <div class="panel-title"><h2>Clientes conectados</h2><span class="pill" id="clientState">0 clientes</span></div>
+        <div class="client-list" id="clientList"><div class="empty">Inicia sesión para cargar clientes.</div></div>
+      </div>
+    </section>
+    <section class="panel" id="servidores">
+      <div class="panel-title"><h2>Inventario de máquinas virtuales</h2><span class="tiny" id="lastUpdated">Sin actualizar</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Cliente</th><th>Tenant</th><th>Suscripción</th><th>Estado</th><th>Sistema operativo</th><th>Tamaño</th><th>Grupo</th><th>Región</th></tr></thead><tbody id="vmRows"><tr><td colspan="9" class="empty">Inicia sesión para consultar Azure.</td></tr></tbody></table></div>
+    </section>
+    <div class="foot">CloudOps Dashboard · GitHub Pages + Azure Functions + Microsoft Entra ID + Azure Lighthouse</div>
+  </main>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>2026-11-28 11:08:09.274 [info] > git check-ignore -v -z --stdin [65ms]2026-11-28 11:08:10.964 [info] > git check-ignore -v -z --stdin [41ms]2026-11-28 11:08:11.146 [info] > git config --get commit.template [50ms]11/28/2026 11:08:11.213 [info] > git status -z -uall [59ms]2026-11-28 11:08:11.096 [info] [Git][getRemotes] No remotes found in the git config file2026-11-28 11:08:11.199 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [41ms]2026-11-28 11:08:11.561 [info] > git check-ignore -v -z --stdin [40ms]2026-11-28 11:08:11.148 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [47ms]2026-11-28 11:08:11.944 [info] > git check-ignore -v -z --stdin [40ms]2026-11-28 11:08:12.749 [info] > git check-ignore -v -z --stdin [48ms]11/28/2026 11:08:15.223 [info] > git check-ignore -v -z --stdin [39ms]11/28/2026 11:08:15.468 [info] > git check-ignore -v -z --stdin [35ms]2026-11-28 11:08:16.082 [info] > git check-ignore -v -z --stdin [36ms]2026-11-28 11:08:16.652 [info] > git check-ignore -v -z --stdin [37ms]11/28/2026 11:08:16.864 [info] > git check-ignore -v -z --stdin [40ms]2026-11-28 11:08:17.510 [info] > git check-ignore -v -z --stdin [49ms]2026-11-28 11:08:18.202 [info] > git check-ignore -v -z --stdin [38ms]2026-11-28 11:08:18.883 [info] > git check-ignore -v -z --stdin [42ms]2026-11-28 11:08:19.605 [info] > git check-ignore -v -z --stdin [42ms]11/28/2026 11:08:20.269 [info] > git check-ignore -v -z --stdin [40ms]2026-11-28 11:08:20.995 [info] > git check-ignore -v -z --stdin [42ms]
